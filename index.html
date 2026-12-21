@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <h1>DevRadar</h1>
+
+    <form id="issue-form">
+        <input id="title-input" type="text" placeholder="Issue Title" required>
+        <input id="repo-input" type="text" placeholder="Repo">
+        <select id="lang-select">
+            <option>Python</option>
+            <option>Java</option>
+            <option>Javascript</option>
+            <option>C++</option>
+            <option>Other</option>
+        </select>
+        <select id="status-select">
+            <option>Saved</option>
+            <option>Reading Code</option>
+            <option>PR Opened</option>
+        </select>
+        <button type="submit">Add to Radar</button>
+    </form>
+    
+</body>
+</html>
