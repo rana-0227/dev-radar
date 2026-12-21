@@ -16,9 +16,12 @@ getForm.addEventListener("submit" , function(event){
         id : Date.now(),
         title : valueTitle,
         repo : valueRepo,
-        ang : valueLang,
-        currentStatus : valueStatus,
-        dateAdded : new Date().toISOString().slice(0,10)
+        url : "",
+        language : valueLang,
+        comments : 0,
+        updatedAt : new Date().toISOString().slice(0,10),
+        status : valueStatus,
+        note : ""
     }
 
     console.log(newSearch);
