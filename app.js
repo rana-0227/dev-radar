@@ -10,6 +10,14 @@ const getStatus = document.getElementById("status-select");
 const getURL = document.getElementById("url-input");
 const getComments = document.getElementById("comments-input");
 const getNote = document.getElementById("note-input");
+const statusTotal = document.getElementById("stat-total");
+const statusSaved = document.getElementById("stat-saved");
+const statusReading = document.getElementById("stat-reading");
+const statusPR = document.getElementById("stat-pr");
+const searchInput = document.getElementById("search-input");
+const filterStatus = document.getElementById("filter-status");
+const filterLang = document.getElementById("filter-lang");
+const clearFilter = document.getElementById("clear-filter");
 
 renderItems();
 
@@ -41,44 +49,6 @@ getForm.addEventListener("submit" , function(event){
     renderItems();
     getForm.reset();
 })
-
-function renderItems(){
-        itemList.innerHTML = "";
-
-        for (const item of savedItems){
-            const card = document.createElement("div");
-            card.classList.add("issue-card");
-            card.dataset.id = item.id;
-            card.textContent = `Title: ${item.title}
-                                Repo: ${item.repo || "Manual Entry"}
-                                Language: ${item.language}
-                                Status: ${item.status}
-                                Comments: ${item.comments}
-                                Updated At: ${item.updatedAt}`;
-            if(item.note){
-                card.textContent += `\nNote: ${item.note}`
-            }
-            if(item.url){
-                card.textContent += `\nURL: ${item.url}`
-            }
-
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "Delete";
-            deleteButton.dataset.action = "delete";
-
-            const statusButton = document.createElement("button");
-            statusButton.textContent = "Change Status";
-            statusButton.dataset.action = "cycle";
-
-            const editButton = document.createElement("button");
-            editButton.textContent = "Edit Note";
-            editButton.dataset.action = "note";
-
-            card.append(deleteButton,statusButton,editButton);
-
-            itemList.append(card);
-        }
-    }
 
 itemList.addEventListener("click", function(event){
     const button = event.target.closest("button");
@@ -136,6 +106,110 @@ itemList.addEventListener("click", function(event){
     }
 })
 
+searchInput.addEventListener("input",() => {
+    renderItems();
+})
+
+filterStatus.addEventListener("change",() => {
+    renderItems();
+})
+
+filterLang.addEventListener("change",() => {
+    renderItems();
+})
+
+clearFilter.addEventListener("click",() => {
+    searchInput.value = "";
+    filterStatus.value = "all";
+    filterLang.value = "all";
+
+    renderItems();
+})
+
+function renderItems(){
+        itemList.innerHTML = "";
+
+        updateStat();
+
+        const filteredItems = filterItems();
+
+        if (savedItems.length === 0){
+            itemList.textContent = "No saved issues yet. Add your first issue above.";
+            return;
+        }
+        
+        if (filteredItems.length === 0){
+            itemList.textContent = "No issues found. Try changing your search or filters.";
+            return;
+        }
+
+        for (const item of filteredItems){
+            const card = document.createElement("div");
+            card.classList.add("issue-card");
+            card.dataset.id = item.id;
+            card.textContent = `Title: ${item.title}
+                                Repo: ${item.repo || "Manual Entry"}
+                                Language: ${item.language}
+                                Status: ${item.status}
+                                Comments: ${item.comments}
+                                Updated At: ${item.updatedAt}`;
+            if(item.note){
+                card.textContent += `\nNote: ${item.note}`
+            }
+            if(item.url){
+                card.textContent += `\nURL: ${item.url}`
+            }
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.dataset.action = "delete";
+
+            const statusButton = document.createElement("button");
+            statusButton.textContent = "Change Status";
+            statusButton.dataset.action = "cycle";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit Note";
+            editButton.dataset.action = "note";
+
+            card.append(deleteButton,statusButton,editButton);
+
+            itemList.append(card);
+        }
+    }
+
 function saveItems(){
     localStorage.setItem(storageKey,JSON.stringify(savedItems));
+}
+
+function filterItems(){
+    const input = searchInput.value.trim().toLowerCase();
+    const status = filterStatus.value;
+    const language = filterLang.value;
+
+    return savedItems.filter(function(item){
+        const search = `${item.title || ""} ${item.repo || ""} ${item.note || ""}`.toLowerCase();
+
+        const matchInput = input === "" || search.includes(input);
+        const matchStatus = status === "all" || item.status === status;
+        const matchLanguage = language === "all" || item.language === language;
+
+        return matchInput && matchStatus && matchLanguage;
+    })
+}
+
+function updateStat(){
+    statusTotal.textContent = savedItems.length;
+
+    statusSaved.textContent = savedItems.filter((item) => {
+        return item.status === "Saved";
+    }).length;
+
+    statusReading.textContent = savedItems.filter((item) => {
+        return item.status === "Reading Code";
+    }).length;
+
+    statusPR.textContent = savedItems.filter((item) => {
+        return item.status === "PR Opened";
+    }).length;
 }

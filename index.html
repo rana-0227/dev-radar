@@ -32,6 +32,50 @@
         <button type="submit">Add to Radar</button>
     </form>
 
+    <div class="stat-bar">
+        <div class="stat-card">
+            <span class="stat-label">Total Issues</span>
+            <span class="stat-number" id="stat-total">0</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Saved</span>
+            <span class="stat-number" id="stat-saved">0</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Reading Code</span>
+            <span class="stat-number" id="stat-reading">0</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">PR Opened</span>
+            <span class="stat-number" id="stat-pr">0</span>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <input type="search" id="search-input" placeholder="Search Title, Repo or Note....">
+    
+        <select id="filter-status">
+            <option value="all">All Statuses</option>
+            <option value="Saved">Saved</option>
+            <option value="Reading Code">Reading Code</option>
+            <option value="PR Opened">PR Opened</option>
+        </select>
+
+        <select id="filter-lang">
+            <option value="all">All Languages</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="C++">C++</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="button" id="clear-filter">Clear Filters</button>
+    </div>
+    
     <div id="item-list"></div>
     
 </body>
