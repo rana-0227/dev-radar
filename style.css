@@ -1,294 +1,233 @@
 body {
-    max-width: 1000px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 40px 28px 60px;
-    background: radial-gradient(ellipse at top, #172943 0%, #0b1423 55%, #080f1c 100%);
+    padding: 24px 28px 40px;
+    background: #0b1423;
     color: #e6edf7;
     font-family: "Segoe UI", Arial, sans-serif;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 h1 {
     text-align: center;
-    font-size: 36px;
-    font-weight: 750;
-    letter-spacing: -1px;
-    margin: 0 0 8px;
+    font-size: 32px;
+    margin: 0 0 28px;
     color: #f1f5fb;
 }
 
 h2 {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 600;
-    color: #a9bdd7;
-    margin: 0 0 24px;
+    font-size: 21px;
+    margin: 0 0 16px;
+    color: #e6edf7;
+}
+
+.explorer-section, .radar-section {
+    margin-bottom: 32px;
 }
 
 #explorer-form, #issue-form {
-    background: linear-gradient(145deg, #172840, #111e31);
-    border: 1px solid #2b405d;
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    background: #142238;
+    border: 1px solid #293d57;
+    border-radius: 12px;
+    padding: 16px;
 }
 
 #explorer-form {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
-        "keyword-label keyword-label keyword-label"
-        "keyword-input keyword-input keyword-input"
-        "lang-label label-label sort-label"
-        "lang-input label-input sort-input"
-        "repo-label repo-label repo-label"
-        "repo-input repo-input repo-input"
-        "unassigned unassigned button";
-    gap: 10px 16px;
+        "keyword-label keyword-label keyword-label keyword-label keyword-label keyword-label"
+        "keyword-input keyword-input keyword-input keyword-input keyword-input keyword-input"
+        "lang-label lang-label label-label label-label sort-label sort-label"
+        "lang-input lang-input label-input label-input sort-input sort-input"
+        "repo-label repo-label repo-label repo-label repo-label repo-label"
+        "repo-input repo-input repo-input repo-input repo-input repo-input"
+        "unassigned unassigned unassigned button button button";
+    gap: 7px 12px;
     align-items: end;
+}
+
+#explorer-form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #aabbd0;
 }
 
 #explorer-form label[for="explorer-keyword"] { grid-area: keyword-label; }
 #explorer-keyword { grid-area: keyword-input; }
+
 #explorer-form label[for="explorer-lang"] { grid-area: lang-label; }
 #explorer-lang { grid-area: lang-input; }
+
 #explorer-form label[for="explorer-label"] { grid-area: label-label; }
 #explorer-label { grid-area: label-input; }
+
 #explorer-form label[for="explorer-sort"] { grid-area: sort-label; }
 #explorer-sort { grid-area: sort-input; }
+
 #explorer-form label[for="explorer-repo"] { grid-area: repo-label; }
 #explorer-repo { grid-area: repo-input; }
-#explorer-form label[for="explorer-unassigned"] { grid-area: unassigned; }
+
+#explorer-form label[for="explorer-unassigned"] {
+    grid-area: unassigned;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
 #explorer-btn {
     grid-area: button;
     justify-self: end;
-    min-width: 160px;
-}
-
-#explorer-form label {
-    color: #c2d0e2;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
+    min-width: 150px;
 }
 
 #explorer-form input:not([type="checkbox"]), #explorer-form select, #issue-form input, #issue-form select, #issue-form textarea, .filter-bar input, .filter-bar select {
-    width: auto;
+    width: 100%;
     min-width: 0;
-    padding: 12px 14px;
-    background: #0c192a;
-    color: #e8eef8;
-    border: 1px solid #354b68;
-    border-radius: 9px;
+    padding: 10px 12px;
+    background: #0d192a;
+    color: #e6edf7;
+    border: 1px solid #344b68;
+    border-radius: 8px;
     font: inherit;
-    outline: none;
-    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    font-size: 13px;
 }
 
 input::placeholder, textarea::placeholder {
-    color: #71839b;
+    color: #8495aa;
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: #4d91f5;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+    outline: none;
+    border-color: #5796f5;
 }
 
 input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    margin: 0;
-    accent-color: #3b82f6;
-    cursor: pointer;
-}
-
-#explorer-form label[for="explorer-unassigned"] {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    padding-bottom: 10px;
+    width: 16px;
+    height: 16px;
+    accent-color: #3478ed;
 }
 
 button {
-    padding: 11px 17px;
-    border: 1px solid #3a5272;
-    border-radius: 9px;
+    padding: 9px 14px;
     background: #263c59;
+    border: 1px solid #3a5272;
+    border-radius: 8px;
     color: #edf4ff;
     font: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 button:hover {
     background: #354f72;
-    border-color: #587da9;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
 #explorer-btn, #issue-form button[type="submit"] {
     background: #3478ed;
     border-color: #3478ed;
     color: white;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
 #explorer-btn:hover, #issue-form button[type="submit"]:hover {
     background: #2563d9;
-    border-color: #5b95f5;
-    transform: translateY(-1px);
 }
 
 #explorer-status {
-    min-height: 24px;
-    margin: 14px 2px 0;
+    min-height: 22px;
+    margin: 12px 2px;
     color: #9aadc6;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 #explorer-result, #item-list {
     display: grid;
-    gap: 16px;
-    margin-top: 16px;
-}
-
-#issue-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 38px;
-}
-
-.stat-bar {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
-    margin-top: 28px;
+    margin-top: 14px;
 }
 
-.stat-card {
-    background: linear-gradient(145deg, #192c45, #142238);
-    border: 1px solid #2b405c;
-    border-radius: 13px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    transition: transform 0.2s, border-color 0.2s;
+#explorer-result > button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 160px;
 }
 
-.stat-card:hover {
-    transform: translateY(-2px);
-    border-color: #46678e;
-}
-
-.stat-label {
-    color: #9aadc5;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.stat-number {
-    color: #f0f5fd;
-    font-size: 27px;
-    font-weight: 700;
-}
-
-.filter-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 28px 0 20px;
-}
-
-.filter-bar input {
-    flex: 2 1 230px;
-}
-
-.filter-bar select {
-    flex: 1 1 150px;
-}
-
-.filter-bar button {
-    white-space: nowrap;
-}
-
-.issue-card, .github-card {
-    position: relative;
-    background: linear-gradient(145deg, #192b43, #142238);
+.github-card, .issue-card {
+    min-width: 0;
+    padding: 17px;
+    background: #15243a;
     border: 1px solid #2d435f;
-    border-radius: 14px;
-    padding: 20px;
+    border-radius: 12px;
     color: #dce6f3;
-    line-height: 1.75;
-    white-space: pre-line;
-    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.12);
-    transition: transform 0.2s, border-color 0.2s, background 0.2s;
-}
-
-.issue-card:hover, .github-card:hover {
-    background: linear-gradient(145deg, #1d334f, #172941);
-    border-color: #5279a6;
-    transform: translateY(-2px);
-}
-
-.issue-card button {
-    display: block;
-    margin: 12px 0 0;
-    min-width: 120px;
 }
 
 .github-card {
-    padding: 22px 70px 22px 22px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 195px;
+    padding-right: 62px;
 }
 
-.github-card .card-repo, .github-card .card-meta {
-    color: #9aafca;
-    font-size: 13px;
+.github-card:hover, .issue-card:hover {
+    border-color: #5377a1;
+}
+
+.card-repo, .card-meta {
     margin: 0 0 9px;
+    color: #9aafca;
+    font-size: 12px;
 }
 
-.github-card .card-title {
-    font-size: 18px;
-    line-height: 1.4;
+.card-title {
     margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
-.github-card .card-title a {
+.card-title a {
     color: #edf4ff;
     text-decoration: none;
 }
 
-.github-card .card-title a:hover {
+.card-title a:hover {
     color: #75adff;
 }
 
 .card-labels {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 14px 0;
+    gap: 6px;
+    margin-bottom: 12px;
 }
 
 .issue-label {
-    display: inline-block;
-    padding: 4px 10px;
+    padding: 3px 8px;
     background: #203a59;
-    color: #a9d0ff;
     border: 1px solid #365b82;
     border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    color: #b9d8ff;
+    font-size: 11px;
+}
+
+.card-meta {
+    margin-top: auto;
 }
 
 .open-issue-link {
-    display: inline-block;
-    margin-top: 12px;
+    margin-top: 8px;
     color: #75adff;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }
@@ -299,75 +238,219 @@ button:hover {
 
 .bookmark-btn {
     position: absolute;
-    top: 17px;
-    right: 17px;
-    width: 40px;
-    height: 40px;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     display: grid;
     place-items: center;
-    color: #9aadc6;
     background: #20334d;
-    border: 1px solid #3a5271;
-    border-radius: 10px;
+    color: #9aadc6;
 }
 
 .bookmark-btn svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
 }
 
 .bookmark-btn:hover {
     color: #70aaff;
-    background: #25476f;
-    border-color: #4d91f5;
-    transform: scale(1.06);
 }
 
 .bookmark-btn.is-saved {
-    color: #4adea4;
     background: #143c34;
     border-color: #277a5b;
+    color: #4adea4;
 }
 
-.bookmark-btn.is-saved:hover {
-    color: #86efc1;
-    background: #1a5142;
+.bookmark-btn.is-saved svg {
+    fill: currentColor;
 }
 
-@media (max-width: 700px) {
+.issue-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 170px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.issue-card a {
+    color: #75adff;
+    text-decoration: none;
+}
+
+.issue-card a:hover {
+    text-decoration: underline;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.card-actions button {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.stat-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.stat-card {
+    padding: 13px 15px;
+    background: #142238;
+    border: 1px solid #293d57;
+    border-radius: 10px;
+}
+
+.stat-label {
+    color: #9aadc5;
+    font-size: 12px;
+}
+
+.stat-number {
+    display: block;
+    color: #f0f5fd;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+#issue-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        "title repo language"
+        "status url comments"
+        "note note note"
+        ". . button";
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+#title-input { grid-area: title; }
+#repo-input { grid-area: repo; }
+#lang-select { grid-area: language; }
+#status-select { grid-area: status; }
+#url-input { grid-area: url; }
+#comments-input { grid-area: comments; }
+#note-input { grid-area: note; }
+
+#issue-form textarea {
+    min-height: 55px;
+    resize: vertical;
+}
+
+#issue-form button {
+    grid-area: button;
+    justify-self: end;
+    min-width: 150px;
+}
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.filter-bar input {
+    flex: 2;
+}
+
+.filter-bar select {
+    flex: 1;
+}
+
+@media (max-width: 1050px) {
+    #explorer-result, #item-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
     body {
-        padding: 28px 18px 40px;
+        padding: 22px 18px;
     }
 
     #explorer-form {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-areas:
-            "keyword-label"
-            "keyword-input"
-            "lang-label"
-            "lang-input"
-            "label-label"
-            "label-input"
-            "sort-label"
-            "sort-input"
-            "repo-label"
-            "repo-input"
-            "unassigned"
-            "button";
+            "keyword-label keyword-label"
+            "keyword-input keyword-input"
+            "lang-label label-label"
+            "lang-input label-input"
+            "sort-label repo-label"
+            "sort-input repo-input"
+            "unassigned unassigned"
+            "button button";
     }
 
     #explorer-btn {
         justify-self: stretch;
     }
 
+    #issue-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "title repo"
+            "language status"
+            "url comments"
+            "note note"
+            ". button";
+    }
+
+    #issue-form button {
+        justify-self: stretch;
+    }
+
     .stat-bar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 18px 13px;
+    }
+
+    h1 {
+        font-size: 27px;
+        margin-bottom: 22px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    #explorer-result, #item-list {
+        grid-template-columns: 1fr;
+    }
+
+    #explorer-form, #issue-form {
+        grid-template-columns: 1fr;
+        grid-template-areas: none;
+        padding: 13px;
+    }
+
+    #explorer-form > *, #issue-form > * {
+        grid-area: auto !important;
+    }
+
+    #explorer-btn, #issue-form button {
+        justify-self: stretch;
     }
 
     .filter-bar {
@@ -375,38 +458,11 @@ button:hover {
         align-items: stretch;
     }
 
-    .filter-bar input, .filter-bar select {
-        width: auto;
-        flex: auto;
-    }
-}
-
-@media (max-width: 420px) {
-    body {
-        padding: 22px 12px 32px;
-    }
-
-    h1 {
-        font-size: 30px;
-    }
-
-    #explorer-form, #issue-form {
-        padding: 16px;
-    }
-
     .stat-card {
-        padding: 14px;
-    }
-
-    .stat-number {
-        font-size: 23px;
-    }
-
-    .issue-card, .github-card {
-        padding: 16px;
+        padding: 11px;
     }
 
     .github-card {
-        padding-right: 60px;
+        min-height: 170px;
     }
 }

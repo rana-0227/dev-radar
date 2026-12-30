@@ -10,7 +10,9 @@
 <body>
 
     <h1>DevRadar</h1>
-    <h2>Explore Github Issues</h2>
+
+    <section class="explorer-section">
+    <h2>Explore GitHub Issues</h2>
 
     <form id="explorer-form">
         <label for="explorer-lang">Language</label>
@@ -49,32 +51,15 @@
             Unassigned Only
         </label>
 
-        <button id="explorer-btn" type="submit">Search Github</button>
+        <button id="explorer-btn" type="submit">Search GitHub</button>
     </form>
 
-    <p id="explorer-status"></p>
+    <p id="explorer-status" aria-live="polite"></p>
     <div id="explorer-result"></div>
+    </section>
 
-    <form id="issue-form">
-        <input id="title-input" type="text" placeholder="Issue Title" required>
-        <input id="repo-input" type="text" placeholder="Repo">
-        <select id="lang-select">
-            <option>Python</option>
-            <option>Java</option>
-            <option>JavaScript</option>
-            <option>C++</option>
-            <option>Other</option>
-        </select>
-        <select id="status-select">
-            <option>Saved</option>
-            <option>Reading Code</option>
-            <option>PR Opened</option>
-        </select>
-        <input id="url-input" type="url" placeholder="Issue URL">
-        <input id="comments-input" type="number" min="0" placeholder="Comments">
-        <textarea id="note-input" placeholder="Personal note"></textarea>
-        <button type="submit">Add to Radar</button>
-    </form>
+    <section class="radar-section">
+    <h2>My Radar</h2>
 
     <div class="stat-bar">
         <div class="stat-card">
@@ -97,10 +82,35 @@
             <span class="stat-number" id="stat-pr">0</span>
         </div>
     </div>
+    
+    <form id="issue-form">
+        <input id="title-input" type="text" placeholder="Issue Title" required>
+        <input id="repo-input" type="text" placeholder="Repo">
+
+        <select id="lang-select">
+            <option>Python</option>
+            <option>Java</option>
+            <option>JavaScript</option>
+            <option>C++</option>
+            <option>Other</option>
+        </select>
+
+        <select id="status-select">
+            <option>Saved</option>
+            <option>Reading Code</option>
+            <option>PR Opened</option>
+        </select>
+
+        <input id="url-input" type="url" placeholder="Issue URL">
+        <input id="comments-input" type="number" min="0" placeholder="Comments">
+        <textarea id="note-input" placeholder="Personal note"></textarea>
+
+        <button type="submit">Add to Radar</button>
+    </form>
 
     <div class="filter-bar">
         <input type="search" id="search-input" placeholder="Search Title, Repo or Note....">
-    
+
         <select id="filter-status">
             <option value="all">All Statuses</option>
             <option value="Saved">Saved</option>
@@ -119,8 +129,9 @@
 
         <button type="button" id="clear-filter">Clear Filters</button>
     </div>
-    
+
     <div id="item-list"></div>
-    
+    </section>
+
 </body>
 </html>
