@@ -10,6 +10,50 @@
 <body>
 
     <h1>DevRadar</h1>
+    <h2>Explore Github Issues</h2>
+
+    <form id="explorer-form">
+        <label for="explorer-lang">Language</label>
+        <select id="explorer-lang">
+            <option value="">Any Language</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="C++">C++</option>
+        </select>
+
+        <label for="explorer-label">Issue Label</label>
+        <select id="explorer-label">
+            <option value="">Any Label</option>
+            <option value="good first issue">Good First Issue</option>
+            <option value="help wanted">Help Wanted</option>
+            <option value="bug">Bug</option>
+            <option value="documentation">Documentation</option>
+        </select>
+
+        <label for="explorer-sort">Sort Results</label>
+        <select id="explorer-sort">
+            <option value="updated">Recently Updated</option>
+            <option value="comments">Most Commented</option>
+            <option value="created">Recently Created</option>
+        </select>
+
+        <label for="explorer-repo">Repository (optional)</label>
+        <input id="explorer-repo" type="text" placeholder="ex. facebook/react">
+
+        <label for="explorer-keyword">Keyword (optional)</label>
+        <input id="explorer-keyword" type="text" maxlength="256" placeholder="ex. docs, css, login">
+
+        <label for="explorer-unassigned">
+            <input id="explorer-unassigned" type="checkbox" checked>
+            Unassigned Only
+        </label>
+
+        <button id="explorer-btn" type="submit">Search Github</button>
+    </form>
+
+    <p id="explorer-status"></p>
+    <div id="explorer-result"></div>
 
     <form id="issue-form">
         <input id="title-input" type="text" placeholder="Issue Title" required>
